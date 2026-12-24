@@ -8,13 +8,16 @@ namespace BarGroups.UI
 {
     public static class GroupActions
     {
+        private static bool IsGroupable(Pawn p) =>
+            p != null && (p.IsColonist || p.IsColonySubhumanPlayerControlled);
+
         public static int MemberCount(BarGroup group) => group.members.Count(p =>
-            p != null && !p.Discarded && (p.IsColonist || p.IsColonySubhumanPlayerControlled) &&
+            IsGroupable(p) && !p.Discarded &&
             (!p.Dead || (p.Corpse != null && !p.Corpse.Destroyed)));
 
         public static List<Pawn> SelectedColonists() => Find.Selector.SelectedObjects
             .Select(o => o is Corpse corpse ? corpse.InnerPawn : o as Pawn)
-            .Where(p => p != null && (p.IsColonist || p.IsColonySubhumanPlayerControlled))
+            .Where(IsGroupable)
             .ToList();
 
         public static void CreateFromSelection(BarGroupsComponent component)
@@ -28,8 +31,8 @@ namespace BarGroups.UI
 
         public static void Select(BarGroup group)
         {
-            var here = group.members.Where(p => p != null && !p.Dead && p.Spawned && p.Map == Find.CurrentMap &&
-                (p.IsColonist || p.IsColonySubhumanPlayerControlled)).ToList();
+            var here = group.members.Where(p => IsGroupable(p) && !p.Dead && p.Spawned &&
+                p.Map == Find.CurrentMap).ToList();
             if (here.Count == 0)
             {
                 Messages.Message("BarGroups.NoneHere".Translate(group.name), MessageTypeDefOf.RejectInput, false);
