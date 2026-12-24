@@ -1,0 +1,7 @@
+bin/
+obj/
+.tmp/
+*.log
+*.dll
+*.pdb
+/1.*/Assemblies/
