@@ -45,7 +45,7 @@ namespace BarGroups.UI
             var selected = SelectedColonists();
             var toAdd = selected.Where(p => !group.members.Contains(p)).ToList();
             var toRemove = selected.Where(p => group.members.Contains(p)).ToList();
-            Find.WindowStack.Add(new FloatMenu(new List<FloatMenuOption>
+            var options = new List<FloatMenuOption>
             {
                 new FloatMenuOption((group.hidden ? "BarGroups.MenuShow" : "BarGroups.MenuHide").Translate(),
                     () => component.ToggleHidden(group)),
@@ -56,7 +56,9 @@ namespace BarGroups.UI
                 new FloatMenuOption("BarGroups.MenuRename".Translate(),
                     () => Find.WindowStack.Add(new Dialog_RenameGroup(group))),
                 new FloatMenuOption("BarGroups.MenuDelete".Translate(), () => component.Delete(group)),
-            }));
+            };
+            // FloatMenu moves disabled options to the bottom; restore our order so entries stay in place.
+            Find.WindowStack.Add(new FloatMenu(options) { options = options });
         }
     }
 

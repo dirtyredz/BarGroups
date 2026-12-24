@@ -11,7 +11,7 @@ A colonist is in at most one group. Groups are saved per save game.
 
 ## Known limits
 - Hidden colonists are also left out of the vanilla next/previous colonist hotkeys, which follow the bar.
-- On a narrow screen with a full bar the icons wrap downwards and can overlap the learning helper panel.
+- The icons stay left of the learning helper; on a narrow screen with a full bar they move under the bar.
 
 ## Build and test
 From the rimworld repo: `scripts/mods/build.ps1 -Mod BarGroups` (staged in `.tmp/dist/BarGroups`).

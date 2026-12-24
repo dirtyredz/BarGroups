@@ -1,4 +1,5 @@
 using System.Linq;
+using BarGroups.Core;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -7,7 +8,7 @@ namespace BarGroups.UI
 {
     /// <summary>
     /// The group icons and "+", to the right of the colonist bar (the left belongs to the resource readout and
-    /// messages), wrapping downwards when the screen is narrow.
+    /// messages), wrapping downwards. Kept left of the learning helper; under the bar when nothing fits beside it.
     /// </summary>
     public static class GroupStrip
     {
@@ -28,12 +29,9 @@ namespace BarGroups.UI
 
         public static void OnGUI(ColonistBar bar, BarGroupsComponent component)
         {
-            var locs = bar.DrawLocs;
-            float barRight = locs.Count == 0 ? Verse.UI.screenWidth / 2f : locs.Max(l => l.x) + bar.Size.x + 12f * bar.Scale;
-            float maxX = Verse.UI.screenWidth - ScreenMargin;
-            float startX = Mathf.Min(barRight + Gap, maxX - CellWidth);
-            int columns = Mathf.Max(1, Mathf.FloorToInt((maxX - startX) / CellWidth));
-            Rect Cell(int i) => new Rect(startX + i % columns * CellWidth, Top + i / columns * CellHeight, CellWidth, CellHeight);
+            var place = Place(bar);
+            Rect Cell(int i) => new Rect(place.x + i % place.columns * CellWidth, place.y + i / place.columns * CellHeight,
+                CellWidth, CellHeight);
 
             var groups = component.Groups;
             // Indexed, and at most one action per event: a click may change the list.
@@ -44,6 +42,31 @@ namespace BarGroups.UI
             Text.Font = GameFont.Small;
             Text.Anchor = TextAnchor.UpperLeft;
             GUI.color = Color.white;
+        }
+
+        private static StripPlacement Place(ColonistBar bar)
+        {
+            var locs = bar.DrawLocs;
+            float barLeft = Verse.UI.screenWidth / 2f, barRight = barLeft, barBottom = Top;
+            if (locs.Count > 0)
+            {
+                barLeft = locs.Min(l => l.x);
+                barRight = locs.Max(l => l.x) + bar.Size.x + 12f * bar.Scale;
+                // Below the portraits' name labels and weapon icons.
+                barBottom = locs.Max(l => l.y) + bar.Size.y + 32f * bar.Scale + Gap;
+            }
+            var helper = LearningHelperRect();
+            float rightLimit = (helper?.x ?? Verse.UI.screenWidth) - ScreenMargin;
+            return StripPlacement.Choose(barRight + Gap, Top, barLeft, barBottom, rightLimit, CellWidth);
+        }
+
+        // The panel is drawn above everything in the top right; its rect is stale unless these conditions hold.
+        private static Rect? LearningHelperRect()
+        {
+            var readout = Find.Tutor.learningReadout;
+            if (TutorSystem.TutorialMode || !TutorSystem.AdaptiveTrainingEnabled ||
+                (!Find.PlaySettings.showLearningHelper && readout.ActiveConceptsCount == 0)) return null;
+            return readout.windowRect.width > 0f ? readout.windowRect : (Rect?)null;
         }
 
         private static bool DrawGroup(Rect cell, BarGroup group, BarGroupsComponent component)
@@ -78,8 +101,12 @@ namespace BarGroups.UI
             Widgets.Label(toggle, (group.hidden ? "BarGroups.Show" : "BarGroups.Hide").Translate());
             Text.Anchor = TextAnchor.UpperLeft;
 
-            TooltipHandler.TipRegion(icon, "BarGroups.GroupTip".Translate(group.name, count));
-            TooltipHandler.TipRegion(toggle, (group.hidden ? "BarGroups.ToggleShowTip" : "BarGroups.ToggleHideTip").Translate(group.name));
+            // No tooltips over an open right-click menu.
+            if (!Find.WindowStack.IsOpen<FloatMenu>())
+            {
+                TooltipHandler.TipRegion(icon, "BarGroups.GroupTip".Translate(group.name, count));
+                TooltipHandler.TipRegion(toggle, (group.hidden ? "BarGroups.ToggleShowTip" : "BarGroups.ToggleHideTip").Translate(group.name));
+            }
 
             if (Widgets.ButtonInvisible(icon))
             {
