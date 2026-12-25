@@ -15,6 +15,8 @@ namespace BarGroups.Core
     /// <summary>Membership rules over a list of groups. A member is in at most one group.</summary>
     public static class GroupRules
     {
+        public static bool CreatesGroup(int mouseButton) => mouseButton == 0;
+
         public static void Assign<TGroup, TMember>(List<TGroup> groups, TGroup target, IEnumerable<TMember> members)
             where TGroup : Group<TMember> where TMember : class
         {

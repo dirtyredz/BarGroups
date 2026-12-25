@@ -8,6 +8,23 @@ public class GroupRulesTests
 
     private static G Make(params string[] members) => new G { members = new List<string>(members) };
 
+    [Theory]
+    [InlineData(0, true)]
+    [InlineData(1, false)]
+    [InlineData(2, false)]
+    public void OnlyLeftClickOnPlusCanMoveAnExistingMember(int button, bool creates)
+    {
+        var original = Make("Hollytops");
+        var groups = new List<G> { original };
+        if (GroupRules.CreatesGroup(button))
+        {
+            groups.Add(Make());
+            GroupRules.Assign(groups, groups[1], new[] { "Hollytops" });
+        }
+        Assert.Equal(creates ? 2 : 1, groups.Count);
+        Assert.Equal(!creates, original.members.Contains("Hollytops"));
+    }
+
     [Fact]
     public void AssignMovesMemberOutOfOtherGroupsWithoutDuplicating()
     {

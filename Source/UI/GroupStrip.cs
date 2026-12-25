@@ -135,7 +135,7 @@ namespace BarGroups.UI
             Widgets.Label(icon, "+");
             TooltipHandler.TipRegion(icon, "BarGroups.NewTip".Translate());
             if (!Widgets.ButtonInvisible(icon)) return;
-            GroupActions.CreateFromSelection(component);
+            if (GroupRules.CreatesGroup(Event.current.button)) GroupActions.CreateFromSelection(component);
             Event.current.Use();
         }
     }
