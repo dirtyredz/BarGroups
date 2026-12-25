@@ -8,7 +8,7 @@ namespace BarGroups.UI
 {
     /// <summary>
     /// The group icons and "+", to the right of the colonist bar (the left belongs to the resource readout and
-    /// messages), wrapping downwards. Kept left of the learning helper; under the bar when nothing fits beside it.
+    /// messages), wrapping downwards. Kept left of the learning helper; under the bar when it does not fit beside it.
     /// </summary>
     public static class GroupStrip
     {
@@ -18,7 +18,7 @@ namespace BarGroups.UI
         public static void OnGUI(ColonistBar bar, BarGroupsComponent component)
         {
             using var state = new GroupIcon.DrawingState(TextAnchor.UpperLeft);
-            var place = Place(bar);
+            var place = Place(bar, component.Groups.Count + 1);
             Rect Icon(int i) => new Rect(place.Left(i), place.Top(i), place.size, place.size);
 
             var groups = component.Groups;
@@ -27,7 +27,7 @@ namespace BarGroups.UI
             DrawNewButton(Icon(groups.Count), component);
         }
 
-        private static StripPlacement Place(ColonistBar bar)
+        private static StripPlacement Place(ColonistBar bar, int count)
         {
             var locs = bar.DrawLocs;
             float barLeft = Verse.UI.screenWidth / 2f, barRight = barLeft, barBottom = Top;
@@ -42,7 +42,8 @@ namespace BarGroups.UI
             float rightLimit = (helper?.x ?? Verse.UI.screenWidth) - ScreenMargin;
             float portrait = bar.Size.x > 0 ? bar.Size.x : ColonistBar.BaseSize.x;
             float size = StripPlacement.ButtonSize(portrait, BarGroupsMod.Settings.Percent);
-            return StripPlacement.Choose(barRight + StripPlacement.Gap, Top, barLeft, barBottom, rightLimit, size);
+            return StripPlacement.Choose(barRight + StripPlacement.Gap, Top, barLeft, barBottom, rightLimit,
+                Verse.UI.screenHeight - ScreenMargin, size, count);
         }
 
         // The panel is drawn above everything in the top right; its rect is stale unless these conditions hold.
