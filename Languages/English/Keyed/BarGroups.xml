@@ -2,8 +2,8 @@
 <LanguageData>
   <BarGroups.DefaultName>Group {0}</BarGroups.DefaultName>
   <BarGroups.GroupTip>{0}\n\nClick: select the group's colonists on this map.\nRight-click: hide/show, add or remove selected, edit, delete.</BarGroups.GroupTip>
-  <BarGroups.ToggleHideTip>Hide {0} from the colonist bar. The colonists themselves are not affected.</BarGroups.ToggleHideTip>
-  <BarGroups.ToggleShowTip>Show {0} in the colonist bar.</BarGroups.ToggleShowTip>
+  <BarGroups.ToggleHideTip>Hide {0} in the colonist bar</BarGroups.ToggleHideTip>
+  <BarGroups.ToggleShowTip>Show {0} in the colonist bar</BarGroups.ToggleShowTip>
   <BarGroups.NewTip>New group from the selected colonists.</BarGroups.NewTip>
   <BarGroups.SelectFirst>Select one or more colonists first.</BarGroups.SelectFirst>
   <BarGroups.NoneHere>No members of {0} on this map.</BarGroups.NoneHere>

@@ -15,9 +15,8 @@ namespace BarGroups.UI
             new Color(0.70f, 0.35f, 0.55f), new Color(0.45f, 0.45f, 0.45f),
         };
         private static readonly Dictionary<string, Texture2D> Icons = new();
-        private static readonly Texture2D Visible = ContentFinder<Texture2D>.Get("BarGroups/UI/Visible");
-        private static readonly Texture2D Hidden = ContentFinder<Texture2D>.Get("BarGroups/UI/Hidden");
         private static readonly Color Neutral = new(0.19f, 0.21f, 0.23f);
+        private static readonly Color HiddenName = new(0.52f, 0.52f, 0.52f);
         internal static readonly Color Gold = new(1f, 0.87f, 0.56f);
 
         static GroupIcon()
@@ -64,12 +63,6 @@ namespace BarGroups.UI
         internal static Rect Strip(Rect icon, float width) => new(icon.center.x - width / 2,
             icon.y + StripPlacement.NameOffset(icon.height), width, StripPlacement.NameHeight);
 
-        internal static Rect Eye(Rect icon)
-        {
-            float edge = Mathf.Clamp(icon.width * 0.38f, 15, 20);
-            return new Rect(icon.xMax + StripPlacement.Overhang - edge, icon.yMax + 2 - edge, edge, edge);
-        }
-
         internal static void Tile(Rect rect, int? index)
         {
             Widgets.DrawBoxSolidWithOutline(rect, index.HasValue ? Palette[GroupAppearance.Swatch(index.Value)] : Neutral,
@@ -104,13 +97,14 @@ namespace BarGroups.UI
         {
             using var state = new DrawingState(TextAnchor.MiddleCenter);
             Face(icon, name, key, colorIndex);
-            var eye = Eye(icon);
-            Widgets.DrawBoxSolid(eye, new Color(0.08f, 0.09f, 0.1f, 0.94f));
-            GUI.DrawTexture(eye.ContractedBy(1), hidden ? Hidden : Visible);
-
             Widgets.DrawBoxSolidWithOutline(strip, new Color(0.10f, 0.11f, 0.13f, 0.96f), Color.black);
             Text.Font = GameFont.Tiny;
-            Widgets.Label(strip, (name ?? "").Truncate(strip.width - StripPlacement.Padding));
+            string label = (name ?? "").Truncate(strip.width - StripPlacement.Padding);
+            if (hidden) GUI.color = HiddenName;
+            Widgets.Label(strip, label);
+            if (!hidden) return;
+            float length = Text.CalcSize(label).x;
+            Widgets.DrawLineHorizontal(strip.center.x - length / 2, strip.center.y, length, HiddenName);
         }
     }
 }

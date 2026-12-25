@@ -5,7 +5,7 @@ const {pathToFileURL} = require('node:url')
 const {execFileSync} = require('node:child_process')
 
 process.chdir(__dirname)
-const sources = ['Icons', 'UI', 'Preview'].flatMap(dir =>
+const sources = ['Icons', 'Preview'].flatMap(dir =>
   fs.readdirSync(dir).filter(name => name.endsWith('.svg')).map(name => path.join(dir, name)))
 const images = sources.map(file => 'data:image/svg+xml;base64,' + fs.readFileSync(file, 'base64'))
 const temp = path.resolve('../../.tmp')

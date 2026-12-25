@@ -61,22 +61,18 @@ namespace BarGroups.UI
         private static bool DrawGroup(Rect icon, float width, BarGroup group, BarGroupsComponent component)
         {
             var strip = GroupIcon.Strip(icon, width);
-            var eye = GroupIcon.Eye(icon);
             GroupIcon.Draw(icon, strip, group.name, group.iconKey, group.colorIndex, group.hidden);
-            bool overEye = Mouse.IsOver(eye);
-            if (overEye) Widgets.DrawHighlight(eye);
-            else if (Mouse.IsOver(icon)) Widgets.DrawHighlight(icon);
+            if (Mouse.IsOver(icon)) Widgets.DrawHighlight(icon);
             else if (Mouse.IsOver(strip)) Widgets.DrawHighlight(strip);
 
             if (!Find.WindowStack.IsOpen<FloatMenu>())
             {
-                if (!overEye) TooltipHandler.TipRegion(icon, "BarGroups.GroupTip".Translate(group.name));
+                TooltipHandler.TipRegion(icon, "BarGroups.GroupTip".Translate(group.name));
                 var tip = (group.hidden ? "BarGroups.ToggleShowTip" : "BarGroups.ToggleHideTip").Translate(group.name);
-                TooltipHandler.TipRegion(eye, tip);
                 TooltipHandler.TipRegion(strip, tip);
             }
 
-            bool toggle = Widgets.ButtonInvisible(eye) || Widgets.ButtonInvisible(strip);
+            bool toggle = Widgets.ButtonInvisible(strip);
             if (!toggle && !Widgets.ButtonInvisible(icon)) return false;
             if (Event.current.button == 1) GroupActions.OpenMenu(group, component);
             else if (toggle) component.ToggleHidden(group);

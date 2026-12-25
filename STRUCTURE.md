@@ -8,6 +8,6 @@
 - `Source/ColonistBarPatches.cs` — the two Harmony patches: filter the bar's cached entries before layout; draw the icons after the bar. The portrait drawer is not patched (Color Coded Mood Bar patches it).
 - `Source/UI/` — `GroupStrip.cs` (bar layout and input), `GroupActions.cs` (create, select, menu), `Dialog_EditGroup.cs` (draft and save), `GroupIcon.cs` (shared rendering and texture cache).
 - `Source/BarGroupsMod.cs`, `BarGroupsSettings.cs` — global button size, live preview and persistence.
-- `Source/Art/` — SVG masters for Icons, UI and Preview. `render-icons.cjs` exports the shipped PNGs in `Textures/BarGroups/`.
+- `Source/Art/` — SVG masters for Icons and Preview. `render-icons.cjs` exports the shipped PNGs in `Textures/BarGroups/`.
 - `Tests/` — xunit, no game assemblies.
 - `.editorconfig` and `Directory.Build.props` — fail builds on unused private members and fields.
