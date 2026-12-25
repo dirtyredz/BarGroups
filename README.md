@@ -2,12 +2,12 @@
 RimWorld 1.7 mod (`dirtyredz.bargroups`, needs Harmony): colonist groups on the top colonist bar. It writes no colonist settings.
 
 ## Use
-- **Create:** select colonists, click **+** to the right of the colonist bar.
-- **Select:** click a group icon (members on the current map).
-- **Hide / show:** click the `hide` / `show` button under the icon. A hidden group's portraits leave the bar; the icon dims and shows the member count.
-- **Right-click** an icon: hide/show, add selected, remove selected, rename, delete.
+- Select colonists and left-click **+** to create a group with a flag and an automatic colour.
+- Click the square to select members on this map. Click the eye or name underneath to hide or show their portraits. Hidden groups keep a dimmed icon, coloured outline and member count. Hover for the full name.
+- Right-click either control to hide, show, add or remove selected colonists, edit or delete. **Edit group…** previews the name, icon or initial, and colour together. Save applies them. Cancel or Escape discards the draft.
+- In **Mod settings → Bar Groups**, adjust both group and **+** buttons from 100% (portrait size) to 200% in steps of 10%. This applies across saves and follows the bar as portraits shrink.
 
-A colonist is in at most one group. Groups are saved per save game.
+Each colonist belongs to at most one group. Groups and their appearance are stored per save. Existing v1 groups keep their initials and colours. Unrecognised icons also fall back to initials.
 
 ## Known limits
 - Hidden colonists are also left out of the vanilla next/previous colonist hotkeys, which follow the bar.
@@ -15,4 +15,6 @@ A colonist is in at most one group. Groups are saved per save game.
 
 ## Build and test
 From the rimworld repo: `scripts/mods/build.ps1 -Mod BarGroups` (staged in `.tmp/dist/BarGroups`).
-Tests: `dotnet test Tests/BarGroups.Tests.csproj`.
+From this mod directory run `dotnet test Tests/BarGroups.Tests.csproj`.
+
+Regenerate the 128 × 128 textures from the SVGs with `node Source/Art/render-icons.cjs` (Node 22 and local headless Chrome, set `CHROME` for a different executable path).

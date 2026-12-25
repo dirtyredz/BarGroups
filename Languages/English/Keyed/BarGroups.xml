@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <BarGroups.DefaultName>Group {0}</BarGroups.DefaultName>
-  <BarGroups.Hide>hide</BarGroups.Hide>
-  <BarGroups.Show>show</BarGroups.Show>
-  <BarGroups.GroupTip>{0} ({1} members)\n\nClick: select the group's colonists on this map.\nRight-click: hide/show, add or remove selected, rename, delete.</BarGroups.GroupTip>
+  <BarGroups.GroupTip>{0} ({1} members)\n\nClick: select the group's colonists on this map.\nRight-click: hide/show, add or remove selected, edit, delete.</BarGroups.GroupTip>
   <BarGroups.ToggleHideTip>Hide {0} from the colonist bar. The colonists themselves are not affected.</BarGroups.ToggleHideTip>
   <BarGroups.ToggleShowTip>Show {0} in the colonist bar.</BarGroups.ToggleShowTip>
   <BarGroups.NewTip>New group from the selected colonists.</BarGroups.NewTip>
@@ -11,8 +9,43 @@
   <BarGroups.NoneHere>No members of {0} on this map.</BarGroups.NoneHere>
   <BarGroups.MenuHide>Hide group</BarGroups.MenuHide>
   <BarGroups.MenuShow>Show group</BarGroups.MenuShow>
-  <BarGroups.MenuAdd>Add selected colonists ({0})</BarGroups.MenuAdd>
-  <BarGroups.MenuRemove>Remove selected colonists ({0})</BarGroups.MenuRemove>
-  <BarGroups.MenuRename>Rename</BarGroups.MenuRename>
+  <BarGroups.MenuAdd>Add selected ({0})</BarGroups.MenuAdd>
+  <BarGroups.MenuRemove>Remove selected ({0})</BarGroups.MenuRemove>
+  <BarGroups.MenuEdit>Edit group…</BarGroups.MenuEdit>
   <BarGroups.MenuDelete>Delete group</BarGroups.MenuDelete>
+  <BarGroups.Title>Bar Groups</BarGroups.Title>
+  <BarGroups.Size>Group button size</BarGroups.Size>
+  <BarGroups.Measure>{0}%     {1} × {1} px</BarGroups.Measure>
+  <BarGroups.SizeHelp>Scales group buttons and the + button relative to colonist portraits.</BarGroups.SizeHelp>
+  <BarGroups.Default>100% (default)</BarGroups.Default>
+  <BarGroups.Maximum>200%</BarGroups.Maximum>
+  <BarGroups.Preview>Live preview</BarGroups.Preview>
+  <BarGroups.Reset>Reset to 100%</BarGroups.Reset>
+  <BarGroups.Guard>Guard</BarGroups.Guard>
+  <BarGroups.Docs>Docs</BarGroups.Docs>
+  <BarGroups.Farm>Farm</BarGroups.Farm>
+  <BarGroups.Edit>Edit group</BarGroups.Edit>
+  <BarGroups.Name>Group name</BarGroups.Name>
+  <BarGroups.Icon>Icon</BarGroups.Icon>
+  <BarGroups.Initial>{0}    Use name initial</BarGroups.Initial>
+  <BarGroups.Colour>Colour</BarGroups.Colour>
+  <BarGroups.Cancel>Cancel</BarGroups.Cancel>
+  <BarGroups.Save>Save</BarGroups.Save>
+  <BarGroups.Blank>Enter a group name.</BarGroups.Blank>
+  <BarGroups.Icon.Swords>Swords</BarGroups.Icon.Swords>
+  <BarGroups.Icon.Hammer>Hammer</BarGroups.Icon.Hammer>
+  <BarGroups.Icon.Pickaxe>Pickaxe</BarGroups.Icon.Pickaxe>
+  <BarGroups.Icon.Leaf>Leaf</BarGroups.Icon.Leaf>
+  <BarGroups.Icon.Medical>Medical</BarGroups.Icon.Medical>
+  <BarGroups.Icon.Shield>Shield</BarGroups.Icon.Shield>
+  <BarGroups.Icon.Bow>Bow</BarGroups.Icon.Bow>
+  <BarGroups.Icon.Flask>Flask</BarGroups.Icon.Flask>
+  <BarGroups.Icon.Paw>Paw</BarGroups.Icon.Paw>
+  <BarGroups.Icon.Pot>Pot</BarGroups.Icon.Pot>
+  <BarGroups.Icon.Crate>Crate</BarGroups.Icon.Crate>
+  <BarGroups.Icon.Book>Book</BarGroups.Icon.Book>
+  <BarGroups.Icon.Star>Star</BarGroups.Icon.Star>
+  <BarGroups.Icon.Skull>Skull</BarGroups.Icon.Skull>
+  <BarGroups.Icon.Moon>Moon</BarGroups.Icon.Moon>
+  <BarGroups.Icon.Flag>Flag</BarGroups.Icon.Flag>
 </LanguageData>

@@ -25,11 +25,20 @@ namespace BarGroups
             {
                 id = nextId,
                 name = "BarGroups.DefaultName".Translate(nextId),
+                iconKey = GroupAppearance.DefaultIcon,
                 colorIndex = nextId - 1,
             };
             nextId++;
             groups.Add(group);
             Add(group, pawns);
+        }
+
+        public void Edit(BarGroup group, string name, string iconKey, int colorIndex)
+        {
+            group.name = name;
+            group.iconKey = iconKey;
+            group.colorIndex = colorIndex;
+            Changed();
         }
 
         public void Add(BarGroup group, List<Pawn> pawns)

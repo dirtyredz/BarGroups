@@ -56,17 +56,12 @@ namespace BarGroups.UI
                     toAdd.Count == 0 ? null : () => component.Add(group, toAdd)),
                 new FloatMenuOption("BarGroups.MenuRemove".Translate(toRemove.Count),
                     toRemove.Count == 0 ? null : () => component.Remove(group, toRemove)),
-                new FloatMenuOption("BarGroups.MenuRename".Translate(),
-                    () => Find.WindowStack.Add(new Dialog_RenameGroup(group))),
+                new FloatMenuOption("BarGroups.MenuEdit".Translate(),
+                    () => Find.WindowStack.Add(new Dialog_EditGroup(group, component))),
                 new FloatMenuOption("BarGroups.MenuDelete".Translate(), () => component.Delete(group)),
             };
             // FloatMenu moves disabled options to the bottom; restore our order so entries stay in place.
             Find.WindowStack.Add(new FloatMenu(options) { options = options });
         }
-    }
-
-    public class Dialog_RenameGroup : Dialog_Rename<BarGroup>
-    {
-        public Dialog_RenameGroup(BarGroup group) : base(group) { }
     }
 }

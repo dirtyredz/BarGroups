@@ -6,7 +6,7 @@
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <description>Simple colonist groups on the colonist bar: a small icon per group, hide or show its portraits, click to select its members. It changes no colonist settings.</description>
+  <description>Group colonists on the colonist bar. Left-click + to create a group, click a group to select its members, or use the eye beside its name to hide or show portraits. Right-click to edit the name, icon and colour. Groups are saved with the colony and older groups keep their initials. Mod settings adjust all buttons from 100% to 200% of portrait size. No colonist settings change.</description>
   <modDependencies>
     <li>
       <packageId>brrainz.harmony</packageId>

@@ -8,6 +8,7 @@ namespace BarGroups.Core
         public int id;
         public string name;
         public int colorIndex;
+        public string iconKey;
         public bool hidden;
         public List<TMember> members = new List<TMember>();
     }
