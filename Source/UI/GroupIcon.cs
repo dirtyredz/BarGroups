@@ -54,9 +54,21 @@ namespace BarGroups.UI
             }
         }
 
-        internal static Rect Strip(Rect icon) => new(icon.x - StripPlacement.Overhang,
-            icon.y + StripPlacement.ToggleOffset(icon.height), icon.width + 2 * StripPlacement.Overhang,
-            StripPlacement.ToggleHeight);
+        internal static float Width(float size, string name)
+        {
+            using var state = new DrawingState(TextAnchor.MiddleCenter);
+            Text.Font = GameFont.Tiny;
+            return StripPlacement.Width(size, Text.CalcSize(name ?? "").x);
+        }
+
+        internal static Rect Strip(Rect icon, float width) => new(icon.center.x - width / 2,
+            icon.y + StripPlacement.NameOffset(icon.height), width, StripPlacement.NameHeight);
+
+        internal static Rect Eye(Rect icon)
+        {
+            float edge = Mathf.Clamp(icon.width * 0.38f, 15, 20);
+            return new Rect(icon.xMax + StripPlacement.Overhang - edge, icon.yMax + 2 - edge, edge, edge);
+        }
 
         internal static void Tile(Rect rect, int? index)
         {
@@ -75,40 +87,30 @@ namespace BarGroups.UI
             Widgets.DrawBoxSolid(new Rect(icon.center.x - weight / 2, icon.center.y - length / 2, weight, length), Color.white);
         }
 
-        internal static void Face(Rect icon, string name, string key, int? colorIndex, bool hidden = false)
+        internal static void Face(Rect icon, string name, string key, int? colorIndex)
         {
             using var state = new DrawingState(TextAnchor.MiddleCenter);
-            Rect face = icon;
-            if (hidden)
-            {
-                Widgets.DrawBoxSolidWithOutline(icon, new Color(0.07f, 0.08f, 0.1f, 0.93f),
-                    Palette[GroupAppearance.Swatch(colorIndex.Value)], 2);
-                GUI.color = new Color(0.67f, 0.67f, 0.67f);
-                face.x -= icon.width * 0.07f;
-                face.y -= icon.height * 0.07f;
-            }
-            else Tile(icon, colorIndex);
-
+            Tile(icon, colorIndex);
             if (key != null && Icons.TryGetValue(key, out var texture))
-                Widgets.DrawTextureFitted(face, texture, hidden ? 0.61f : 0.76f);
+                Widgets.DrawTextureFitted(icon, texture, 0.76f);
             else
             {
                 Text.Font = icon.width < 36 ? GameFont.Small : GameFont.Medium;
-                Widgets.Label(face, GroupAppearance.Initial(name));
+                Widgets.Label(icon, GroupAppearance.Initial(name));
             }
         }
 
-        internal static void Name(Rect strip, string name, bool hidden)
+        internal static void Draw(Rect icon, Rect strip, string name, string key, int colorIndex, bool hidden)
         {
-            using var state = new DrawingState(TextAnchor.MiddleLeft);
+            using var state = new DrawingState(TextAnchor.MiddleCenter);
+            Face(icon, name, key, colorIndex);
+            var eye = Eye(icon);
+            Widgets.DrawBoxSolid(eye, new Color(0.08f, 0.09f, 0.1f, 0.94f));
+            GUI.DrawTexture(eye.ContractedBy(1), hidden ? Hidden : Visible);
+
             Widgets.DrawBoxSolidWithOutline(strip, new Color(0.10f, 0.11f, 0.13f, 0.96f), Color.black);
             Text.Font = GameFont.Tiny;
-            float eye = Mathf.Min(14, strip.width * 0.32f);
-            float available = Mathf.Max(0, strip.width - eye - 7);
-            string label = (name ?? "").Truncate(available);
-            float left = strip.center.x - (eye + 3 + Text.CalcSize(label).x) / 2;
-            GUI.DrawTexture(new Rect(left, strip.center.y - eye / 2, eye, eye), hidden ? Hidden : Visible);
-            Widgets.Label(new Rect(left + eye + 3, strip.y, available, strip.height), label);
+            Widgets.Label(strip, (name ?? "").Truncate(strip.width - StripPlacement.Padding));
         }
     }
 }

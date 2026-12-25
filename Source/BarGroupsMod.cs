@@ -46,7 +46,15 @@ namespace BarGroups
             internal static void Draw(Rect area, float size)
             {
                 Widgets.DrawBoxSolidWithOutline(area, new Color(0.08f, 0.1f, 0.11f), Color.gray);
-                float x = area.center.x - (3 * 60 + 4 * (size + StripPlacement.Gap)) / 2;
+                string guard = "BarGroups.Guard".Translate();
+                string docs = "BarGroups.Docs".Translate();
+                string farm = "BarGroups.Farm".Translate();
+                float guardWidth = GroupIcon.Width(size, guard);
+                float docsWidth = GroupIcon.Width(size, docs);
+                float farmWidth = GroupIcon.Width(size, farm);
+                float total = 3 * 60 + StripPlacement.Gap + guardWidth + docsWidth + farmWidth
+                    + 3 * StripPlacement.LabelGap + StripPlacement.Overhang + size;
+                float x = area.center.x - total / 2;
                 float y = area.y + 23;
                 Text.Anchor = TextAnchor.MiddleCenter;
                 for (int i = 0; i < Portraits.Length; i++, x += 60)
@@ -54,18 +62,17 @@ namespace BarGroups
                     GUI.DrawTexture(new Rect(x, y, 48, 48), Portraits[i]);
                     Widgets.Label(new Rect(x - 6, y + 48, 60, 22), Names[i]);
                 }
-                x += 12;
-                void Sample(string name, string key, int color, bool hidden = false)
+                x += StripPlacement.Gap;
+                void Sample(string name, float width, string key, int color, bool hidden = false)
                 {
-                    var icon = new Rect(x, y, size, size);
-                    GroupIcon.Face(icon, name, key, color, hidden);
-                    GroupIcon.Name(GroupIcon.Strip(icon), name, hidden);
-                    x += size + StripPlacement.Gap;
+                    var icon = new Rect(x + (width - size) / 2, y, size, size);
+                    GroupIcon.Draw(icon, GroupIcon.Strip(icon, width), name, key, color, hidden);
+                    x += width + StripPlacement.LabelGap;
                 }
-                Sample("BarGroups.Guard".Translate(), "Swords", 0);
-                Sample("BarGroups.Docs".Translate(), "Medical", 1, true);
-                Sample("BarGroups.Farm".Translate(), "Leaf", 2);
-                GroupIcon.Plus(new Rect(x, y, size, size));
+                Sample(guard, guardWidth, "Swords", 0);
+                Sample(docs, docsWidth, "Medical", 1, true);
+                Sample(farm, farmWidth, "Leaf", 2);
+                GroupIcon.Plus(new Rect(x + StripPlacement.Overhang, y, size, size));
                 Text.Anchor = TextAnchor.UpperLeft;
             }
         }

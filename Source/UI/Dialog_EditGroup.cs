@@ -37,11 +37,11 @@ namespace BarGroups.UI
             Widgets.Label(new Rect(0, 146, 420, 24), "BarGroups.Icon".Translate());
             Widgets.Label(new Rect(0, 330, 420, 24), "BarGroups.Colour".Translate());
             GUI.color = Color.white;
-            name = Widgets.TextField(new Rect(0, 92, 370, 34), name);
-            var preview = new Rect(406, 60, 48, 48);
-            GroupIcon.Face(preview, name, key, color, group.hidden);
-            GroupIcon.Name(GroupIcon.Strip(preview), name, group.hidden);
-            TooltipHandler.TipRegion(GroupIcon.Strip(preview), name);
+            name = Widgets.TextField(new Rect(0, 92, 326, 34), name);
+            var preview = new Rect(inRect.width - StripPlacement.MaxLabelWidth / 2 - 24, 60, 48, 48);
+            var strip = GroupIcon.Strip(preview, GroupIcon.Width(preview.width, name));
+            GroupIcon.Draw(preview, strip, name, key, color, group.hidden);
+            TooltipHandler.TipRegion(strip, name);
 
             for (int i = 0; i < GroupAppearance.Keys.Count; i++)
             {

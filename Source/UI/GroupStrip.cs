@@ -18,16 +18,21 @@ namespace BarGroups.UI
         public static void OnGUI(ColonistBar bar, BarGroupsComponent component)
         {
             using var state = new GroupIcon.DrawingState(TextAnchor.UpperLeft);
-            var place = Place(bar, component.Groups.Count + 1);
+            var groups = component.Groups;
+            float portrait = bar.Size.x > 0 ? bar.Size.x : ColonistBar.BaseSize.x;
+            float size = StripPlacement.ButtonSize(portrait, BarGroupsMod.Settings.Percent);
+            var widths = new float[groups.Count + 1];
+            for (int i = 0; i < groups.Count; i++) widths[i] = GroupIcon.Width(size, groups[i].name);
+            widths[groups.Count] = StripPlacement.Width(size, 0);
+            var place = Place(bar, size, widths);
             Rect Icon(int i) => new Rect(place.Left(i), place.Top(i), place.size, place.size);
 
-            var groups = component.Groups;
             for (int i = 0; i < groups.Count; i++)
-                if (DrawGroup(Icon(i), groups[i], component)) return;
+                if (DrawGroup(Icon(i), place.LabelWidth(i), groups[i], component)) return;
             DrawNewButton(Icon(groups.Count), component);
         }
 
-        private static StripPlacement Place(ColonistBar bar, int count)
+        private static StripPlacement Place(ColonistBar bar, float size, float[] widths)
         {
             var locs = bar.DrawLocs;
             float barLeft = Verse.UI.screenWidth / 2f, barRight = barLeft, barBottom = Top;
@@ -40,10 +45,8 @@ namespace BarGroups.UI
             }
             var helper = LearningHelperRect();
             float rightLimit = (helper?.x ?? Verse.UI.screenWidth) - ScreenMargin;
-            float portrait = bar.Size.x > 0 ? bar.Size.x : ColonistBar.BaseSize.x;
-            float size = StripPlacement.ButtonSize(portrait, BarGroupsMod.Settings.Percent);
             return StripPlacement.Choose(barRight + StripPlacement.Gap, Top, barLeft, barBottom, rightLimit,
-                Verse.UI.screenHeight - ScreenMargin, size, count);
+                Verse.UI.screenHeight - ScreenMargin, size, widths);
         }
 
         // The panel is drawn above everything in the top right; its rect is stale unless these conditions hold.
@@ -55,36 +58,31 @@ namespace BarGroups.UI
             return readout.windowRect.width > 0f ? readout.windowRect : (Rect?)null;
         }
 
-        private static bool DrawGroup(Rect icon, BarGroup group, BarGroupsComponent component)
+        private static bool DrawGroup(Rect icon, float width, BarGroup group, BarGroupsComponent component)
         {
-            var toggle = GroupIcon.Strip(icon);
-            GroupIcon.Face(icon, group.name, group.iconKey, group.colorIndex, group.hidden);
-            GroupIcon.Name(toggle, group.name, group.hidden);
-            if (Mouse.IsOver(icon)) Widgets.DrawHighlight(icon);
-            if (Mouse.IsOver(toggle)) Widgets.DrawHighlight(toggle);
+            var strip = GroupIcon.Strip(icon, width);
+            var eye = GroupIcon.Eye(icon);
+            GroupIcon.Draw(icon, strip, group.name, group.iconKey, group.colorIndex, group.hidden);
+            bool overEye = Mouse.IsOver(eye);
+            if (overEye) Widgets.DrawHighlight(eye);
+            else if (Mouse.IsOver(icon)) Widgets.DrawHighlight(icon);
+            else if (Mouse.IsOver(strip)) Widgets.DrawHighlight(strip);
 
-            // No tooltips over an open right-click menu.
             if (!Find.WindowStack.IsOpen<FloatMenu>())
             {
-                TooltipHandler.TipRegion(icon, "BarGroups.GroupTip".Translate(group.name));
-                TooltipHandler.TipRegion(toggle, (group.hidden ? "BarGroups.ToggleShowTip" : "BarGroups.ToggleHideTip").Translate(group.name));
+                if (!overEye) TooltipHandler.TipRegion(icon, "BarGroups.GroupTip".Translate(group.name));
+                var tip = (group.hidden ? "BarGroups.ToggleShowTip" : "BarGroups.ToggleHideTip").Translate(group.name);
+                TooltipHandler.TipRegion(eye, tip);
+                TooltipHandler.TipRegion(strip, tip);
             }
 
-            if (Widgets.ButtonInvisible(icon))
-            {
-                if (Event.current.button == 1) GroupActions.OpenMenu(group, component);
-                else GroupActions.Select(group);
-                Event.current.Use();
-                return true;
-            }
-            if (Widgets.ButtonInvisible(toggle))
-            {
-                if (Event.current.button == 1) GroupActions.OpenMenu(group, component);
-                else component.ToggleHidden(group);
-                Event.current.Use();
-                return true;
-            }
-            return false;
+            bool toggle = Widgets.ButtonInvisible(eye) || Widgets.ButtonInvisible(strip);
+            if (!toggle && !Widgets.ButtonInvisible(icon)) return false;
+            if (Event.current.button == 1) GroupActions.OpenMenu(group, component);
+            else if (toggle) component.ToggleHidden(group);
+            else GroupActions.Select(group);
+            Event.current.Use();
+            return true;
         }
 
         private static void DrawNewButton(Rect icon, BarGroupsComponent component)
