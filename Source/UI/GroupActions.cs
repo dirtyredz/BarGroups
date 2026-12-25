@@ -11,10 +11,6 @@ namespace BarGroups.UI
         private static bool IsGroupable(Pawn p) =>
             p != null && (p.IsColonist || p.IsColonySubhumanPlayerControlled);
 
-        public static int MemberCount(BarGroup group) => group.members.Count(p =>
-            IsGroupable(p) && !p.Discarded &&
-            (!p.Dead || (p.Corpse != null && !p.Corpse.Destroyed)));
-
         public static List<Pawn> SelectedColonists() => Find.Selector.SelectedObjects
             .Select(o => o is Corpse corpse ? corpse.InnerPawn : o as Pawn)
             .Where(IsGroupable)

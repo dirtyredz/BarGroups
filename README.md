@@ -3,7 +3,7 @@ RimWorld 1.7 mod (`dirtyredz.bargroups`, needs Harmony): colonist groups on the 
 
 ## Use
 - Select colonists and left-click **+** to create a group with a flag and an automatic colour.
-- Click the square to select members on this map. Click the eye or name underneath to hide or show their portraits. Hidden groups keep a dimmed icon, coloured outline and member count. Hover for the full name.
+- Click the square to select members on this map. Click the eye or name underneath to hide or show their portraits. Hidden groups keep a dimmed icon and coloured outline. Hover for the full name.
 - Right-click either control to hide, show, add or remove selected colonists, edit or delete. **Edit group…** previews the name, icon or initial, and colour together. Save applies them. Cancel or Escape discards the draft.
 - In **Mod settings → Bar Groups**, adjust both group and **+** buttons from 100% (portrait size) to 200% in steps of 10%. This applies across saves and follows the bar as portraits shrink.
 

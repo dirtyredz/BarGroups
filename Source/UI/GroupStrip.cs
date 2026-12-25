@@ -58,8 +58,7 @@ namespace BarGroups.UI
         private static bool DrawGroup(Rect icon, BarGroup group, BarGroupsComponent component)
         {
             var toggle = GroupIcon.Strip(icon);
-            int count = GroupActions.MemberCount(group);
-            GroupIcon.Face(icon, group.name, group.iconKey, group.colorIndex, group.hidden ? count : null);
+            GroupIcon.Face(icon, group.name, group.iconKey, group.colorIndex, group.hidden);
             GroupIcon.Name(toggle, group.name, group.hidden);
             if (Mouse.IsOver(icon)) Widgets.DrawHighlight(icon);
             if (Mouse.IsOver(toggle)) Widgets.DrawHighlight(toggle);
@@ -67,7 +66,7 @@ namespace BarGroups.UI
             // No tooltips over an open right-click menu.
             if (!Find.WindowStack.IsOpen<FloatMenu>())
             {
-                TooltipHandler.TipRegion(icon, "BarGroups.GroupTip".Translate(group.name, count));
+                TooltipHandler.TipRegion(icon, "BarGroups.GroupTip".Translate(group.name));
                 TooltipHandler.TipRegion(toggle, (group.hidden ? "BarGroups.ToggleShowTip" : "BarGroups.ToggleHideTip").Translate(group.name));
             }
 

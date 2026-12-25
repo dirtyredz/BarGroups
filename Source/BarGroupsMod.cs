@@ -55,15 +55,15 @@ namespace BarGroups
                     Widgets.Label(new Rect(x - 6, y + 48, 60, 22), Names[i]);
                 }
                 x += 12;
-                void Sample(string name, string key, int color, int? count = null)
+                void Sample(string name, string key, int color, bool hidden = false)
                 {
                     var icon = new Rect(x, y, size, size);
-                    GroupIcon.Face(icon, name, key, color, count);
-                    GroupIcon.Name(GroupIcon.Strip(icon), name, count.HasValue);
+                    GroupIcon.Face(icon, name, key, color, hidden);
+                    GroupIcon.Name(GroupIcon.Strip(icon), name, hidden);
                     x += size + StripPlacement.Gap;
                 }
                 Sample("BarGroups.Guard".Translate(), "Swords", 0);
-                Sample("BarGroups.Docs".Translate(), "Medical", 1, 3);
+                Sample("BarGroups.Docs".Translate(), "Medical", 1, true);
                 Sample("BarGroups.Farm".Translate(), "Leaf", 2);
                 GroupIcon.Plus(new Rect(x, y, size, size));
                 Text.Anchor = TextAnchor.UpperLeft;

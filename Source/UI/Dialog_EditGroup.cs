@@ -39,7 +39,7 @@ namespace BarGroups.UI
             GUI.color = Color.white;
             name = Widgets.TextField(new Rect(0, 92, 370, 34), name);
             var preview = new Rect(406, 60, 48, 48);
-            GroupIcon.Face(preview, name, key, color, group.hidden ? GroupActions.MemberCount(group) : null);
+            GroupIcon.Face(preview, name, key, color, group.hidden);
             GroupIcon.Name(GroupIcon.Strip(preview), name, group.hidden);
             TooltipHandler.TipRegion(GroupIcon.Strip(preview), name);
 

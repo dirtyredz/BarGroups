@@ -75,10 +75,9 @@ namespace BarGroups.UI
             Widgets.DrawBoxSolid(new Rect(icon.center.x - weight / 2, icon.center.y - length / 2, weight, length), Color.white);
         }
 
-        internal static void Face(Rect icon, string name, string key, int? colorIndex, int? hiddenCount = null)
+        internal static void Face(Rect icon, string name, string key, int? colorIndex, bool hidden = false)
         {
             using var state = new DrawingState(TextAnchor.MiddleCenter);
-            bool hidden = hiddenCount.HasValue;
             Rect face = icon;
             if (hidden)
             {
@@ -96,13 +95,6 @@ namespace BarGroups.UI
             {
                 Text.Font = icon.width < 36 ? GameFont.Small : GameFont.Medium;
                 Widgets.Label(face, GroupAppearance.Initial(name));
-            }
-            if (hidden)
-            {
-                Text.Anchor = TextAnchor.LowerRight;
-                Text.Font = icon.width < 46 ? GameFont.Tiny : icon.width < 72 ? GameFont.Small : GameFont.Medium;
-                GUI.color = Color.white;
-                Widgets.Label(icon.ContractedBy(3f, 0f), hiddenCount.Value.ToString());
             }
         }
 
